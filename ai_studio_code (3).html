@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Jaydan!</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cake-color: #fce4ec;
+            --frosting-color: #ff80ab;
+            --candle-color: #4fc3f7;
+            --flame-color: #ffeb3b;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            background: radial-gradient(circle, #fff9c4 0%, #ffecb3 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        /* --- UI Elements --- */
+        #status-msg {
+            font-size: 1.2rem;
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .birthday-msg {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #d81b60;
+            text-shadow: 3px 3px 0px rgba(255,255,255,1);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: absolute;
+            top: 15%;
+            z-index: 10;
+            pointer-events: none;
+            width: 100%;
+            text-align: center;
+        }
+
+        .birthday-msg.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- THE CAKE --- */
+        .cake {
+            position: relative;
+            width: 250px;
+            height: 200px;
+            margin-top: 50px;
+        }
+
+        .layer {
+            position: absolute;
+            display: block;
+            width: 250px;
+            height: 100px;
+            border-radius: 50%;
+            bottom: 0;
+        }
+
+        .layer-bottom {
+            background: #e91e63;
+            box-shadow: 0 4px 0 #ad1457;
+        }
+
+        .layer-middle {
+            bottom: 40px;
+            background: #f06292;
+            height: 90px;
+            width: 220px;
+            left: 15px;
+        }
+
+        .layer-top {
+            bottom: 80px;
+            background: #f8bbd0;
+            height: 80px;
+            width: 180px;
+            left: 35px;
+        }
+
+        .icing {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            background-color: white;
+            width: 170px;
+            height: 50px;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        /* --- CANDLES --- */
+        .candles {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .candle {
+            background: var(--candle-color);
+            width: 10px;
+            height: 40px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: var(--flame-color);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 15px rgba(255, 235, 59, 0.8);
+            animation: flicker 0.6s infinite alternate;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+        }
+
+        .flame.out {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-20px) scale(0);
+        }
+
+        /* --- INTERACTION BUTTON --- */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            font-family: 'Poppins', sans-serif;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Starting Overlay (Required for Browser Audio Permissions) -->
+    <div id="overlay">
+        <h1 style="color: #d81b60; margin-bottom: 30px;">Special Message for Jaydan!</h1>
+        <button class="btn" onclick="startBirthday()">Open Invitation 🎉</button>
+    </div>
+
+    <h1 id="bday-text" class="birthday-msg">Happy Birthday, Jaydan!</h1>
+    
+    <p id="status-msg">Loading Mic...</p>
+
+    <div class="cake">
+        <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-top"><div class="icing"></div></div>
+    </div>
+
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        /**
+         * --- SETTINGS ---
+         * THRESHOLD: Sensitivity of the blow detection. 
+         * Lower = more sensitive (easier to blow out).
+         * Higher = less sensitive (must blow harder).
+         * Default is 0.15. Try 0.1 to 0.4.
+         */
+        const THRESHOLD = 0.15;
+        
+        let audioContext;
+        let analyser;
+        let microphone;
+        let isBlownOut = false;
+
+        const flames = document.querySelectorAll('.flame');
+        const statusMsg = document.getElementById('status-msg');
+        const bdayText = document.getElementById('bday-text');
+
+        function startBirthday() {
+            document.getElementById('overlay').style.display = 'none';
+            statusMsg.innerText = "Okay Jaydan... Take a deep breath and BLOW!";
+            initAudio();
+        }
+
+        async function initAudio() {
+            try {
+                // Request Mic Access
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+
+                // Set analyzer properties
+                analyser.fftSize = 256;
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                microphone.connect(analyser);
+
+                function detectBlow() {
+                    if (isBlownOut) return;
+
+                    analyser.getByteFrequencyData(dataArray);
+
+                    // We look at the volume level
+                    let sum = 0;
+                    for (let i = 0; i < bufferLength; i++) {
+                        sum += dataArray[i];
+                    }
+                    
+                    let average = sum / bufferLength;
+                    let volume = average / 255; // Normalize to 0-1 range
+
+                    // Check if volume exceeds the threshold
+                    if (volume > THRESHOLD) {
+                        celebrate();
+                    }
+
+                    requestAnimationFrame(detectBlow);
+                }
+
+                detectBlow();
+
+            } catch (err) {
+                console.error("Mic error:", err);
+                statusMsg.innerText = "Mic access blocked. Tap the cake to blow the candles!";
+                // Fallback: allow manual click if mic is blocked
+                document.querySelector('.cake').onclick = celebrate;
+            }
+        }
+
+        function celebrate() {
+            if (isBlownOut) return;
+            isBlownOut = true;
+
+            // 1. Extinguish Flames
+            flames.forEach((flame, i) => {
+                setTimeout(() => {
+                    flame.classList.add('out');
+                }, i * 150); // Staggered effect
+            });
+
+            // 2. Change Text
+            statusMsg.style.opacity = '0';
+            bdayText.classList.add('visible');
+            document.body.style.background = "radial-gradient(circle, #fce4ec 0%, #f8bbd0 100%)";
+
+            // 3. Trigger Confetti
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const end = Date.now() + (5 * 1000); // 5 seconds of confetti
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#d81b60', '#4fc3f7', '#ffeb3b']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#d81b60', '#4fc3f7', '#ffeb3b']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Big burst
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
